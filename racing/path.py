@@ -17,13 +17,13 @@ APPROACH = 0.25        # waypoints this far before/after each gate center, along
 FINISH_RUNOUT = 0.5    # keep flying this far past the last gate
 
 
-def make_waypoints(course=COURSE, start=START_POS):
+def make_waypoints(course=COURSE, start=START_POS, runout=FINISH_RUNOUT):
     """Hover point, then (before, center, after) for every gate, then a finish point."""
     pts = [np.array([start[0], start[1], HOVER_HEIGHT])]
     for g in course:
         c = np.array(g.center)
         pts += [c - APPROACH * g.normal, c, c + APPROACH * g.normal]
-    pts.append(np.array(course[-1].center) + FINISH_RUNOUT * course[-1].normal)
+    pts.append(np.array(course[-1].center) + runout * course[-1].normal)
     return np.array(pts)
 
 
